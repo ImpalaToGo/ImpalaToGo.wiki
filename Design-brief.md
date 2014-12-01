@@ -1,6 +1,5 @@
 In this page we describe design of ImpalaToGo. We will not describe whole Impala, but only describe parts relevant to changes we did.
 
-
 The goal of change was - to make Impala to be independent from Hadoop in minimal efforts. 
 Main Impala's hadoop dependency is HDFS. 
 So we had a hard question - what should be HDFS replacement? We do not see any other DFS to be significantly better then HDFS. Each one has own pros and cons. 
@@ -11,9 +10,7 @@ We decided that introduction of caching layer will do. In one hand it enable us 
 
 In a nutshell design of our caching layer is to use local disks for the caching and use consistent hash algorithm for data placement. 
 
-In general any db engine works in following stages: SQL is parsed, translated into execution plan, and than this plan is executed.
-
-Now lets be more Impala specific.
+Lets see how ImpalaToGo works.
 
 SQL is parsed translated it into query plan.  
 In the lower layer of plan tree there are scan nodes. These scan nodes work with specific ranges in the data. To create correct planner nodes planner has to know list of files and their respective blocks. This information is read from HDFS. Here we simply change HDFS back to generic DFS interface. Or to be precise - just remove check that DFS is indeed HDFS as Impala used to do.
