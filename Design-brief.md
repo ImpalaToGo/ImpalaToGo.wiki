@@ -21,9 +21,9 @@ In the lower layer of plan tree there are scan nodes. These scan nodes work with
 Now plan should be divided into plan fragments. Plan fragment is part of execution plan to be run on specific cluster node. In this stage planner asks HDFS about blocks physical locations. It is doing so to ensure data locality.  Here we do the trick. We do not turn to DFS,but use consistent hashing to tell "where we want this data to be cached". As a result for the same file the same node is selected. 
 
 Now all plan fragments are generated and sent to nodes. Here is a place to another our change. Instead of going to HDFS, as it used to be we do the following:
-1. Check if data alredy in our cache. If so - we open local file
+1. Check if data already in our cache. If so - we open local file
 2. If data is not here - we run async process of downloading it from remote DFS to local drive.
 
 
-How cache is orgenized? It is simply directory structure resembling remote DFS, starting by default in /var/cache/impalatogo
+How cache is organized? It is simply directory structure resembling remote DFS, starting by default in /var/cache/impalatogo
 
