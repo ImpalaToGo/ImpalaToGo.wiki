@@ -19,7 +19,7 @@ Now plan should be divided into plan fragments. Plan fragment is part of executi
 
 Now all plan fragments are generated and sent to nodes. Here is a place to another our change. Instead of going to HDFS, as it used to be we do the following:
 1. Check if data already in our cache. If so - we open local file
-2. If data is not here - we run async process of downloading it from remote DFS to local drive.
+1. If data is not here - we run async process of downloading it from remote DFS to local drive.
 
 
 How cache is organized? It is simply directory structure resembling remote DFS, starting by default in /var/cache/impalatogo
