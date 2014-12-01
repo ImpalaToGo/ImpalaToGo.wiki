@@ -7,7 +7,7 @@ In the rest things it is Impala as is with its pros and cons.
 
 So when it is useful?
 
-First - if you have data on s3 - ImpalaToGo can work with it, and will do its best to cache data on local drives. So now You free from write own scripts hot part of data to local HDFS.
+First - if you have data on s3 - ImpalaToGo can work with it, and will do its best to cache data on local drives. So now You free from writing own scripts to keep hot part of data to local HDFS.
 
 Second - if you have Your data on HDFS but for some reason do not want to run Impala on the same cluster. Possible reasons are :
 * Your hadoop cluster has version of CDH or other distribution which does not include impala.
