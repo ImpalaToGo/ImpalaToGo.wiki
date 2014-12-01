@@ -12,15 +12,16 @@ In a nutshell design of our caching layer is to use local disks for the caching 
 
 Lets see how ImpalaToGo works.
 
-In first stage SQL is parsed and translated into query plan.  
-In the lower layer of plan tree there are scan nodes. These scan nodes work with specific ranges in the data. To create correct planner nodes planner has to know list of files and their respective blocks. This information is read from HDFS. Here we simply change HDFS back to generic DFS interface. Or to be precise we just remove check that DFS is indeed HDFS as Impala used to do.
+In first stage SQL is parsed and translated into query plan.  Query plan has a tree structure.
+In the lower layer of plan tree there are scan nodes. These scan nodes work with specific ranges in the data. To create correct scan nodes planner needs a list of files to be processed. In original Impala this information is read from HDFS. Here we simply change HDFS back to generic DFS interface. Or to be precise we just remove check that DFS is indeed HDFS as Impala used to do.
 
-Now plan should be divided into plan fragments. Plan fragment is part of execution plan to be run on specific cluster node. In this stage planner asks HDFS about blocks physical locations. It is doing so to ensure data locality.  Here we do the trick. We do not turn to DFS,but use consistent hashing to tell "where we want this data to be cached". As a result for the same file the same node is selected. 
+In differance with usual single server databases, MPP database have to split work among cluster nodes. In Impala code these units of work called plan fragments. 
+Now we have to recall that Impala wants to achieve data locality. To do so it used to ask HDFS about data locations.
+Here we do the trick. We do not turn to DFS, but use ''consistent hashing'' to tell "where we want this data to be cached". As a result for the same file the same node is selected. 
 
 Now all plan fragments are generated and sent to nodes. Here is a place to another our change. Instead of going to HDFS, as it used to be we do the following:
 * Check if data already in our cache. If so - we open local file
 * If data is not here - we run async process of downloading it from remote DFS to local drive.
-
 
 How cache is organized? It is simply directory structure resembling remote DFS, starting by default in /var/cache/impalatogo
 
