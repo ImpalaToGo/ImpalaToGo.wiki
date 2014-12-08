@@ -1,5 +1,5 @@
 This page describes how to run ImpalaToGo in AWS environment. 
-ImpalaToGo is packaged in form of AMI image. Its name is ...
+ImpalaToGo is packaged in form of AMI image. Its name is ImpalaToGoBeta_091 with id: ami-6cd8bd04 
 
 Before you begin - please prepare you amazon keys in form of access key and secret key. ''Note you need keys without slashes''. It is awkward but it is S3 limitation and we can not help with it...
 We need these keys to access s3 data.
