@@ -7,8 +7,8 @@ We need these keys to access s3 data.
 ==Running single node cluster==
 
 
-#Create instance m3.large instance based on our AMI.
-#If you plan to create bigger cluster then one node - please configure the following ports to be accessible in the security group:
+# Create instance m3.large instance based on our AMI.
+# If you plan to create bigger cluster then one node - please configure the following ports to be accessible in the security group:
 22000
 23000
 25000
@@ -20,10 +20,10 @@ We need these keys to access s3 data.
 15002
 15000
 15001
-#Login into the instance. Usually by ssh -i YourKey.pem ec2-user@YourInstanceDNS
+# Login into the instance. Usually by ssh -i YourKey.pem ec2-user@YourInstanceDNS
 #Go to your home folder (/home/ec2-user) <br>
 <code>cd /home/ec2-user</code>
-#Run configure script.
+# Run configure script.
 <code>./configure</code>
 Script will ask you for access key, and secret key. Please copy-paste them.
 After them you will be asked 
