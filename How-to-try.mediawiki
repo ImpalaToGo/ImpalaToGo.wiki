@@ -9,6 +9,7 @@ We need these keys to access s3 data.
 
 # Create instance m3.large instance based on our AMI.
 # If you plan to create bigger cluster then one node - please configure the following ports to be accessible in the security group:
+<pre>
 22000
 23000
 25000
@@ -20,6 +21,7 @@ We need these keys to access s3 data.
 15002
 15000
 15001
+</pre>
 # Login into the instance. Usually by ssh -i YourKey.pem ec2-user@YourInstanceDNS
 #Go to your home folder (/home/ec2-user) <br>
 <code>cd /home/ec2-user</code>
@@ -35,9 +37,9 @@ Please answer y.
 <code>./shell.sh</code>
 # Trying something. We already have a bit of tpcds data ready, as well as some queries. Data is sitting in s3://impalatogo/tpcds1/
 You can see your tables by running command 
-show tables;
+<code>show tables;</code>
 #You can run any query supported by Impala, for example this (one of the TPCDS queries).
-<code>
+<pre>
 select  count(*) 
 from store_sales
     ,household_demographics 
@@ -50,7 +52,7 @@ where ss_sold_time_sk = time_dim.t_time_sk
     and household_demographics.hd_dep_count = 5
     and store.s_store_name = 'ese'
 order by count(*) limit 100;
-</code>
+</pre>
 
 # Effect of cache. Please run the same query twice. First time it will work against s3, very slow. When
 you will run it again - you will run from the local drives - much faster.
