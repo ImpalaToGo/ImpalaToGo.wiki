@@ -36,7 +36,7 @@ After them you will be asked
 Please answer y.
 
 # Restart all services, to apply configuration changes. You do it by running restart.sh script.
-<code>./restart.sh<code>
+<code>sudo ./restart.sh<code>
 
 # Running impala shell 
 <code>./shell.sh</code>
