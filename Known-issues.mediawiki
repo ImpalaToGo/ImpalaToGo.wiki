@@ -1,2 +1,1 @@
-* Download from s3 is done in two threads per machine, which is not optimal.
-* Inserts have some glitches - fix will be soon.
+If you have questions - please post them in our newsgroup https://groups.google.com/forum/?hl=en#!forum/impalatogo-users
