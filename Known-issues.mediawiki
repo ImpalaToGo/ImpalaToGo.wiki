@@ -1,1 +1,14 @@
 If you have questions - please post them in our newsgroup https://groups.google.com/forum/?hl=en#!forum/impalatogo-users
+
+
+If you run shell, and it is not connected to the server - run:
+<pre> connect; </pre> command.
+
+If you do not see a lot of tables in "show tables;" command - please exit console, and run
+<pre>
+"sudo /etc/init.d/hive-metastore stop"
+"sudo /etc/init.d/hive-metastore start"
+./restart
+</pre>
+
+and then run shell again. 
