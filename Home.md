@@ -1,4 +1,5 @@
 Welcome to the ImpalaToGo wiki!
+ImpalaToGo is query engine capable to give you efficient SQL processing, while separating storage tier and computing cluster.
 ImpalaToGo is based on Cloudera Impala sources with several changes.
 * It is disconnected from Hadoop HDFS. You can run it on machines without HDFS running. 
 * It reads data from S3 or remote HDFS and use local disks to cache it. Actually - any DFS will do.
