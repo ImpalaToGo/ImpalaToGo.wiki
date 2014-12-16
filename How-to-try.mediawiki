@@ -67,7 +67,7 @@ you will run it again - you will run from the local drives - much faster.
 Adding to cluster does not differ too much from the creating single node cluster.
 All you should do - 
 #Run the instance from the same AMI
-#When running ./configure answer "n" on question about "Is it master ? y/n". and then anter DNS of the master node. 
+#When running ./configure answer "n" on question about "Is it master ? y/n". and then enter DNS of the master node. 
 #Restart services by running 
 <pre>sudo ./restart.sh</pre>
 
