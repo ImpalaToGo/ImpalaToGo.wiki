@@ -23,23 +23,26 @@ Please make sure that user associated with these keys have at least read only ac
 15000
 15001
 </pre>
-3.Login into the instance. Usually by 
+4.Login into the instance. Usually by 
 <pre>ssh -i YourKey.pem ec2-user@YourInstanceDNS</pre>
-#Go to your home folder (/home/ec2-user) </br>
+5. Go to your home folder (/home/ec2-user) </br>
 <pre>cd /home/ec2-user</pre>
-4. Run configure script. </br>
+6. Run configure script. </br>
 <pre>./configure</pre>
 Script will ask you for access key, and secret key. Please copy-paste them.
 After them you will be asked </br>
-`Is it master ? y/n`
-Please answer y.
-5. Restart all services, to apply configuration changes. You do it by running restart.sh script.
-`sudo ./restart.sh`
+<pre>Is it master ? y/n </pre>
+Please answer
+<pre> y</pre>
+7. Restart all services, to apply configuration changes. You do it by running restart.sh script.
+<pre>sudo ./restart.sh</pre>
 6. Running impala shell 
-<code>./shell.sh</code>
-7. Trying something. We already have a bit of tpcds data ready, as well as some queries. Data is sitting in s3://impalatogo/tpcds1/
+<pre>./shell.sh</pre>
+if you not connected - just run command 
+<pre>connect;</pre>
+7. Trying something. We already have a bit of tpcds data ready, as well as some queries. Data is sitting in ''s3://impalatogo/tpcds1/''
 You can see your tables by running command 
-<code>show tables;</code>
+<pre>show tables;</pre>
 #You can run any query supported by Impala, for example this (one of the TPCDS queries).
 <pre>
 select  count(*) 
