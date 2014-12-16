@@ -5,7 +5,7 @@ Before you begin - please prepare you amazon keys in form of access key and secr
 We need these keys to access s3 data. 
 Please make sure that user associated with these keys have at least read only access to S3.
 
-# # Running single node cluster
+# Running single node cluster
 
 
 # Create instance m3.large instance based on our AMI.
@@ -23,21 +23,21 @@ Please make sure that user associated with these keys have at least read only ac
 15000
 15001
 </pre>
-# Login into the instance. Usually by 
+3.Login into the instance. Usually by 
 <pre>ssh -i YourKey.pem ec2-user@YourInstanceDNS</pre>
 #Go to your home folder (/home/ec2-user) </br>
 <pre>cd /home/ec2-user</pre>
-# Run configure script. </br>
+4. Run configure script. </br>
 <pre>./configure</pre>
 Script will ask you for access key, and secret key. Please copy-paste them.
 After them you will be asked </br>
 `Is it master ? y/n`
 Please answer y.
-# Restart all services, to apply configuration changes. You do it by running restart.sh script.
+5. Restart all services, to apply configuration changes. You do it by running restart.sh script.
 `sudo ./restart.sh`
-# Running impala shell 
+6. Running impala shell 
 <code>./shell.sh</code>
-# Trying something. We already have a bit of tpcds data ready, as well as some queries. Data is sitting in s3://impalatogo/tpcds1/
+7. Trying something. We already have a bit of tpcds data ready, as well as some queries. Data is sitting in s3://impalatogo/tpcds1/
 You can see your tables by running command 
 <code>show tables;</code>
 #You can run any query supported by Impala, for example this (one of the TPCDS queries).
