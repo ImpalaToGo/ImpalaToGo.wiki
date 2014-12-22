@@ -49,6 +49,7 @@ Taking into account x6 better hardware we see about x10 speedup on ImpalaToGo vs
 We also see speedup of 1.5 to 3 times when data is read by ImpalaToGo from cache. 
 In the same time I saw that hive 0.13 is working quite different from previous versions. It creates a lot of small jobs - something similar to Spark. May be it is possible to tune it better, but I didn't found easy way to switch it off to old way to execute queries.
 
+Queries. <br>
 Q96.
 Impala version :
 select  count(*) 
