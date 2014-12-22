@@ -39,8 +39,8 @@ Query Q44
 
 There are two numbers since original query was split into two parts, to overcome lack of sub queries support.
 
-Hive  : 26+181. 
-Impala First run 30+10 
+Hive  : 26+181 seconds. 
+Impala First run 30+10 seconds 
 Note : Cache was cleaned once, before the query, not between queries. We did no second run since result would not be informative. The problem is that first query already cache something.
 
 
