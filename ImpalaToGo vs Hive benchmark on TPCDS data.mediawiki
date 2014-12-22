@@ -1,6 +1,6 @@
 Disclaimer : although some TPCDS data and queries where used - these results do not adhere to TPC rules, were not audited and should not be seen as official TPCDS results.
 
-The goal of this benchmark is to give you some idea what performance to expect from ImpalaToGo and give some idea if it makes sense to try migration from the hive.
+The goal of this benchmark is to give you some idea what performance to expect from ImpalaToGo and if it makes sense to try migration from the hive.
  
 Setup: 
 Hive : 
@@ -19,32 +19,32 @@ So you should compare first run of ImpalaToGo with Hive results, in order to com
 
 
 Results:
-Query Q96:  
-Hive : 42 seconds.
+Query Q96:  <br>
+Hive : 42 seconds.<br>
 ImpalaToGo  : First run 14 seconds. Second run 4.9 seconds. 
 
-Query Q7:
-Hive 140 seconds
+Query Q7: </br>
+Hive 140 seconds </br>
 ImpalaTogo: first run 66 seconds. Second run 10 seconds.
 
 Nore : we removed one condition on string- it was not working for some reason. We checking it.
 
-Query Q75
-hive :  593 seconds
+Query Q75 <br>
+hive :  593 seconds <br>
 ImpalaToGo : first run 44 sec . Second run 26 seconds
 
 Note: ImpalaToGo results are empty :(. We checking it.
 
-Query Q44
+Query Q44 
 
 There are two numbers since original query was split into two parts, to overcome lack of sub queries support.
 
-Hive  : 26+181 seconds. 
-Impala First run 30+10 seconds 
+Hive  : 26+181 seconds. <br>
+Impala First run 30+10 seconds <br>
 Note : Cache was cleaned once, before the query, not between queries. We did no second run since result would not be informative. The problem is that first query already cache something.
 
 
-Discussion:
+Discussion:<br>
 Taking into account x6 better hardware we see about x10 speedup on ImpalaToGo vs Hive on s3 data. 
 We also see speedup of 1.5 to 3 times when data is read by ImpalaToGo from cache. 
 In the same time I saw that hive 0.13 is working quite different from previous versions. It creates a lot of small jobs - something similar to Spark. May be it is possible to tune it better, but I didn't found easy way to switch it off to old way to execute queries.
@@ -161,8 +161,6 @@ SELECT  prev_yr.d_year AS prev_year
                           ,curr_yr.sales_cnt-prev_yr.sales_cnt AS sales_cnt_diff
                           ,curr_yr.sales_amt-prev_yr.sales_amt AS sales_amt_diff
  FROM all_sales curr_yr, all_sales prev_yr
-
-
  WHERE curr_yr.i_brand_id=prev_yr.i_brand_id
    AND curr_yr.i_class_id=prev_yr.i_class_id
    AND curr_yr.i_category_id=prev_yr.i_category_id
