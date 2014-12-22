@@ -13,12 +13,12 @@ ImpalaToGo : 0.94 (based on Impala 2.0) on single m3.large machine.
 
 Data: TPCDS scale 1. (1 GB of data). You can find it on s3://impalatogo/tpcds1
 
-Methodology:
+Methodology: <br>
 For hive we run queries one after another. For ImpalaToGo - before each query we clear the cache and restart cluster. Then we run query twice - to measue work with s3 and then again to measure effect of the cache. 
 So you should compare first run of ImpalaToGo with Hive results, in order to compare apples to apples.
 
 
-Results:
+Results: <br>
 Query Q96:  <br>
 Hive : 42 seconds.<br>
 ImpalaToGo  : First run 14 seconds. Second run 4.9 seconds. 
