@@ -23,11 +23,11 @@ Query Q96:  <br>
 Hive : 42 seconds.<br>
 ImpalaToGo  : First run 14 seconds. Second run 4.9 seconds. 
 
-Query Q7: </br>
-Hive 140 seconds </br>
+Query Q7: <br>
+Hive 140 seconds <br>
 ImpalaTogo: first run 66 seconds. Second run 10 seconds.
 
-Nore : we removed one condition on string- it was not working for some reason. We checking it.
+Note : we removed one condition on string- it was not working for some reason. We checking it.
 
 Query Q75 <br>
 hive :  593 seconds <br>
