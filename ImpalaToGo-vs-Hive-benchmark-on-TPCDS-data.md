@@ -27,9 +27,13 @@ Query Q7:
 Hive 140 seconds
 ImpalaTogo: first run 66 seconds. Second run 10 seconds.
 
+Nore : we removed one condition on string- it was not working for some reason. We checking it.
+
 Query Q75
 hive :  593 seconds
 ImpalaToGo : first run 44 sec . Second run 26 seconds
+
+Note: ImpalaToGo results are empty :(. We checking it.
 
 Query Q44
 
@@ -40,6 +44,10 @@ Impala First run 30+10
 Note : Cache was cleaned once, before the query, not between queries. We did no second run since result would not be informative. The problem is that first query already cache something.
 
 
+Discussion:
+Taking into account x6 better hardware we see about x10 speedup on ImpalaToGo vs Hive on s3 data. 
+We also see speedup of 1.5 to 3 times when data is read by ImpalaToGo from cache. 
+In the same time I saw that hive 0.13 is working quite different from previous versions. It creates a lot of small jobs - something similar to Spark. May be it is possible to tune it better, but I didn't found easy way to switch it off to old way to execute queries.
 
 Q96.
 Impala version :
@@ -84,7 +92,7 @@ select  i_item_id,
        ss_promo_sk = p_promo_sk and
        cd_gender = 'M' and 
        cd_marital_status = 'M' and
-       cd_education_status = '4 yr Degree' and
+  /**     cd_education_status = '4 yr Degree' and    */ we removed this line for the impalatogo.
        (p_channel_email = 'N' or p_channel_event = 'N') and
        d_year = 2001 
  group by i_item_id
@@ -250,7 +258,6 @@ select avg(ss_net_profit) rank_col
 
 get the results :  -831.46
 
-time hive : 26 sec
 select  asceding.rnk, i1.i_product_name best_performing, i2.i_product_name worst_performing
 from(select *
      from (select item_sk,rank() over (order by rank_col asc) rnk
