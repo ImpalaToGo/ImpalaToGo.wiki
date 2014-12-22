@@ -102,7 +102,7 @@ select  i_item_id,
 
 Q75 
 
-impala version: 
+impala version: <br>
 WITH all_sales AS (
  SELECT d_year
        ,i_brand_id
