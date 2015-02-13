@@ -19,7 +19,7 @@ Before you start controller please prepare the following:
 
 == Use ImpalaToGo controller ==
 
-1. Launch controller from AMI : ami-6881cb00
+1. Launch controller from AMI : ami-6881cb00  as m3.medium instance.
 
 2. Login into instances
 
