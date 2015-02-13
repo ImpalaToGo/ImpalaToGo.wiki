@@ -30,13 +30,14 @@ Please also choose us-east-1 region and text output format.
 4. Copy you key in form of Pem file into /home/ec2-user/cluster/  directory.
 
 5. go to /home/ec2-user directory and run 
-./configure.sh </br>
-you will be prompted to put: </br>
-you access keys </br>
-you secret key </br>
-s3 bucket </br>
-name of you pem key </br>
-file name of pem key
+<pre>./configure.sh  </pre>
+
+you will be prompted to put: 
+*you access keys 
+*you secret key 
+*s3 bucket 
+*name of you pem key
+*file name of pem key
 
 You can find everything you configured in file ~/cluster/resize.config
 
