@@ -95,6 +95,9 @@ from your home directory.
 
 Now you can use you cluster - by defining create external table ... statements and running select sqls over them.
 
+Here is sample of already prepared data and create table statemenst to use it:
+
+https://github.com/ImpalaToGo/ImpalaToGo/wiki/Sample-usage
 
 == To add more slaves to the cluster.  ==
 
