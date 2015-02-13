@@ -111,7 +111,7 @@ Then you can go again to port 25000 of you master and see that there are more ba
 and see speedups.
 
 To shutdown cluster run 
-<pre>./terminate_all.sh   <pre>
+<pre>./terminate_all.sh   </pre>
 from /home/ec2-user/cluster directory
 
 Do not hesitate to ask me any questions related to ImpalaToGo
