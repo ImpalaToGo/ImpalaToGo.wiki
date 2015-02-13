@@ -90,7 +90,7 @@ you will see simple user interface. On the tab "backends" you can see how many s
 
 
 To use Your server - login to Your master instance as ec2-user and run 
-<pre>./shell.sh <pre>
+<pre>./shell.sh </pre>
 from your home directory. 
 
 Now you can use you cluster - by defining create external table ... statements and running select sqls over them.
