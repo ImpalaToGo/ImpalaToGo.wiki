@@ -10,13 +10,18 @@ Building small ImpalaToGo cluster from 3-4 instances and trying it for one hour 
 == Before you start ==
 Before you start controller please prepare the following:
 1. Private key in form of Pem file, from your amazon account. It will be used to launch instances. Please also note name of this key in Your account
+
 2. Pair of AWS access keys to be used to access data in your s3 backet. Because of some amazon limitations - please find keys without slash symbol
+
 3. Name of the s3 bucket with data - if you do not have we will suggest ours later.
+
 
 == Use ImpalaToGo controller ==
 
 1. Launch controller from AMI : ami-6881cb00
+
 2. Login into instances
+
 3. Configure aws cli by running aws configure
 During configuration please give your keys. 
 Please also choose us-east-1 region and text output format.
