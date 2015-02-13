@@ -3,7 +3,7 @@ ImpalaToGo is query engine optimized to work in cloud. It will enable you to que
 ImpalaToGo cluster is managed by a few scripts. All of them are installed in ImpalaToGo_099_Control image 
 After starting it you will be able by just a few command provision ImpalaToGo cluster and use it.
 
-== About costs ==
+== Costs ==
 ImpalaTogo is completely free and there are no charges aside of expenses for running instances on Your AWS account. 
 Building small ImpalaToGo cluster from 3-4 instances and trying it for one hour will cost you about one dollar.
 
