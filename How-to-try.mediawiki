@@ -29,8 +29,8 @@ Please also choose us-east-1 region and text output format.
 it should look like this:
 <pre>
 [ec2-user@ip-10-169-176-175 ~]$ aws configure
-AWS Access Key ID [None]: YOU_ACCESS_KEY
-AWS Secret Access Key [None]: YOU_SECRET_KEY
+AWS Access Key ID [None]: BKEIAJFKG7ULFQL3VGZA
+AWS Secret Access Key [None]: M7NraLSpvGBCJ9118mAnczDlosPkuYxbXF2ckEx6Q
 Default region name [None]: us-east-1
 Default output format [None]: text
 </pre>
