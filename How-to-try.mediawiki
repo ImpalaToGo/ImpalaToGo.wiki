@@ -46,12 +46,17 @@ scp -i ImpalaToGo.pem ImpalaToGo.pem  ec2-user@ec2-54-205-129-14.compute-1.amazo
 5. go to /home/ec2-user directory and run 
 <pre>./configure.sh  </pre>
 
-you will be prompted to put: 
-*you access keys 
-*you secret key 
-*s3 bucket 
-*name of you pem key
-*file name of pem key
+The configuration process looks like this:
+<pre>
+[ec2-user@ip-10-169-176-175 ~]$ ./configure.sh 
+Configuring ImpalaToGo
+Please enter your access key <ACCESS KEY for S3 data>
+Please enter your secret key <SECRET KEY for S3 data>
+Please enter your default s3 backet impalatogo   //comment: <name of you bucket, without s3 prefix>
+Please enter your key name ImpalaToGo
+please enter you key file name ImpalaToGo.pem
+configuration finished. Please make sure that your key file ImpalaToGo.pem is sitting in /home/ec2-user/cluster directory
+</pre>
 
 You can find everything you configured in file ~/cluster/resize.config
 
