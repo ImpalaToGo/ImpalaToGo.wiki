@@ -38,6 +38,11 @@ Default output format [None]: text
 
 4. Copy you key in form of Pem file into /home/ec2-user/cluster/  directory.
 
+I am doing it like this: 
+<pre>
+scp -i ImpalaToGo.pem ImpalaToGo.pem  ec2-user@ec2-54-205-129-14.compute-1.amazonaws.com:/home/ec2-user/cluster/
+</pre>
+
 5. go to /home/ec2-user directory and run 
 <pre>./configure.sh  </pre>
 
