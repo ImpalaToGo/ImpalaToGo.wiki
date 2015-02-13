@@ -73,8 +73,9 @@ run:
 ./start_cluster.sh 1 master
 
 and wait until it will be finished. If you got error like this: 
-<pre>Image: ami-b48ac0dc is not available <pre>, sorry we have new version of image
+<pre>Image: ami-b48ac0dc is not available <pre>, sorry we have new version of image </pre>
 please put this ami id: ami-b48ac0dc into the resize.config like this:
+
 <pre>
 IMAGE_ID=ami-b48ac0dc
 </pre>
