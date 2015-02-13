@@ -21,11 +21,20 @@ Before you start controller please prepare the following:
 
 1. Launch controller from AMI : ami-6881cb00  as m3.medium instance.
 
-2. Login into instances
+2. Login into instance as ec2-user.
 
 3. Configure aws cli by running aws configure
 During configuration please give your keys. 
 Please also choose us-east-1 region and text output format.
+it should look like this:
+<pre>
+[ec2-user@ip-10-169-176-175 ~]$ aws configure
+AWS Access Key ID [None]: YOU_ACCESS_KEY
+AWS Secret Access Key [None]: YOU_SECRET_KEY
+Default region name [None]: us-east-1
+Default output format [None]: text
+</pre>
+
 
 4. Copy you key in form of Pem file into /home/ec2-user/cluster/  directory.
 
