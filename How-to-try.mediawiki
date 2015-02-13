@@ -1,3 +1,87 @@
+ImpalaToGo is query engine optimized to work in cloud. It will enable you to query your data in s3 using local drives as cache.
+
+ImpalaToGo cluster is managed by a few scripts. All of them are installed in ImpalaToGo_099_Control image 
+After starting it you will be able by just a few command provision ImpalaToGo cluster and use it.
+
+== about costs ==
+ImpalaTogo is completely free and there are no charges aside of expenses for running instances on Your AWS account. 
+Building small ImpalaToGo cluster from 3-4 instances and trying it for one hour will cost you about one dollar.
+
+== Before you start ==
+Before you start controller please prepare the following:
+1. Private key in form of Pem file, from your amazon account. It will be used to launch instances. Please also note name of this key in Your account
+2. Pair of AWS access keys to be used to access data in your s3 backet. Because of some amazon limitations - please find keys without slash symbol
+3. Name of the s3 bucket with data - if you do not have we will suggest ours later.
+
+== Use ImpalaToGo controller ==
+
+1. Launch controller from AMI : ami-6881cb00
+2. Login into instances
+3. Configure aws cli by running aws configure
+During configuration please give your keys. 
+Please also choose us-east-1 region and text output format.
+
+4. Copy you key in form of Pem file into /home/ec2-user/cluster/  directory.
+5. go to /home/ec2-user directory and run 
+./configure.sh
+you will be prompted to put:
+you access keys
+you secret key
+s3 bucket
+name of you pem key
+file name of pem key
+
+You can find everything you configured in file ~/cluster/resize.config
+
+here is also configured type of instances to be used. You can change it if you like. We suggest to use instance types with two ephimerial SSd drives.
+
+
+Now all boring stuff is finished and you ready to launch cluster. Cluster is consists from one master node and number of slaves.
+You have to create master, use it if you like, and then add slaves as you need to get more speed.
+
+== To start master ==
+Go to /home/ec2-user/cluster/
+
+run:
+./start_cluster.sh 1 master
+
+and wait until it will be finished. 
+
+Now our shortcoming - please go to your AWS console find this new instance and find its private and public dns. 
+
+To see your master running, go to your browser and type
+
+YOU_MASTET_PUBLIC_DNS:25000
+
+you will see simple user interface. On the tab "backends" you can see how many servers are in your cluster. Now it should be only one.
+
+
+To use Your server - login to Your master instance as ec2-user and run 
+./shell.sh
+from your home directory. 
+Now you can use you cluster - by defining create external table ... statements and running select sqls over them.
+
+
+== To add more slaves to the cluster.  ==
+
+Just go on your controller to /home/ec2-user/cluster/ directory and then run:
+<pre>./start_claster.sh 2 slave YOU_MASTER_PRIVATE_DNS </pre>
+where 2 is number of slaves to add.
+
+and wait until it finishs. It can take a few minutes.
+
+Then you can go again to port 25000 of you master and see that there are more backends, or just run command in the shell
+and see speedups.
+
+To shutdown cluster run 
+<pre>./terminate_all.sh   <pre>
+from /home/ec2-user/cluster directory
+
+Do not hesitate to ask me any questions related to ImpalaToGo
+
+
+
+
 This page describes how to run ImpalaToGo in AWS environment. 
 ImpalaToGo is packaged in form of AMI image in N.Virginia area. Its name is ImpalaToGo_beta_094 with id: ami-16d8bf7e 
 
