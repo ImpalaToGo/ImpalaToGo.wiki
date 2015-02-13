@@ -50,13 +50,14 @@ The configuration process looks like this:
 <pre>
 [ec2-user@ip-10-169-176-175 ~]$ ./configure.sh 
 Configuring ImpalaToGo
-Please enter your access key <ACCESS KEY for S3 data>
-Please enter your secret key <SECRET KEY for S3 data>
+Please enter your access key BKEIAJFKG7ULFQL3VGZA
+Please enter your secret key M7NraLSpvGBCJ9118mAnczDlosPkuYxbXF2ckEx6Q
 Please enter your default s3 backet impalatogo   //comment: <name of you bucket, without s3 prefix>
 Please enter your key name ImpalaToGo
 please enter you key file name ImpalaToGo.pem
 configuration finished. Please make sure that your key file ImpalaToGo.pem is sitting in /home/ec2-user/cluster directory
 </pre>
+This keys will be used to access data in S3. They are not must be the same keys as you give to aws cli
 
 You can find everything you configured in file ~/cluster/resize.config
 
