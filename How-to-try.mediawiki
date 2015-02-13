@@ -60,7 +60,7 @@ configuration finished. Please make sure that your key file ImpalaToGo.pem is si
 
 You can find everything you configured in file ~/cluster/resize.config
 
-here is also configured type of instances to be used. You can change it if you like. We suggest to use instance types with two ephimerial SSd drives.
+here is also configured type of instances to be used. You can change it if you like. We suggest to use instance types with two ephimerial SSD drives. Our default instance type is m3.xlarge
 
 
 Now all boring stuff is finished and you ready to launch cluster. Cluster is consists from one master node and number of slaves.
