@@ -63,7 +63,7 @@ run:
 
 and wait until it will be finished. If you got error like this: 
 <pre>Image: ami-xyzxxx is not available </pre> sorry we have new version of image
-please put this ami id: '''ami-3ea6ec56''' into the resize.config like this:
+please put this ami id: '''ami-3ea6ec56''' into the instance.config like this:
 
 <pre>
 IMAGE_ID=ami-3ea6ec56
