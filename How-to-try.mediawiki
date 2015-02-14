@@ -27,9 +27,9 @@ Default output format [None]: text
 </pre>
 
 2. Clone control scripts. like this
-<pre> git clone https://github.com/ImpalaToGo/i2g-controller.git </pre>
+<pre> git clone git@github.com:ImpalaToGo/i2g-controller.git </pre>
 
-3. Copy you key in form of Pem file into /cluster/ directory inside directory you just created.
+3. Copy you key in form of Pem file into /cluster/ directory inside directory you just created. Alternatively you can provide full path when requested by the step.
 
 5. go to the the directory where you just cloned repository and run configuration script.
 <pre>./configure.sh  </pre>
@@ -42,12 +42,16 @@ Please enter your access key BKEIAJFKG7ULFQL3VGZA
 Please enter your secret key M7NraLSpvGBCJ9118mAnczDlosPkuYxbXF2ckEx6Q
 Please enter your default s3 backet impalatogo   //comment: <name of you bucket, without s3 prefix>
 Please enter your key name ImpalaToGo
-please enter you key file name ImpalaToGo.pem
+please enter you key file name ImpalaToGo.pem //Comment: Full path to your key if it's not residing scripts directory.
 configuration finished. Please make sure that your key file ImpalaToGo.pem is sitting in /home/ec2-user/cluster directory
 </pre>
 This keys will be used to access data in S3. They are not must be the same keys as you give to aws cli
 
-You can find everything you configured in file ~/cluster/resize.config
+You can find everything you configured (and some more) in files into '''<cloned path>/cluster/''' directory:
+*'''instance.config'''       - type of instance and AMI id
+*'''instance_key.config'''   - Name and path of private key for access new instances
+*'''s3.config'''             - AWS credentials for S3 access (key, secret and bucket URL)
+*resize.config         - Paths used by Impala2go. Read it this if your devops is curious.
 
 here is also configured type of instances to be used. You can change it if you like. We suggest to use instance types with two ephemerial SSD drives. Our default instance type is m3.xlarge
 
