@@ -91,12 +91,12 @@ https://github.com/ImpalaToGo/ImpalaToGo/wiki/Sample-usage
 == To add more slaves to the cluster.  ==
 
 Just go on your controller to /home/ec2-user/cluster/ directory and then run:
-<pre>./start_claster.sh 2 slave YOU_MASTER_PRIVATE_DNS </pre>
-where 2 is number of slaves to add.
+<pre>./start_claster.sh 2 slave YOU_MASTER_IP </pre>
+where 2 is number of slaves to add. YOU_MASTER_IP was in last line of output when you started master.
 
 and wait until it finishs. It can take a few minutes.
 
-Then you can go again to port 25000 of you master and see that there are more backends, or just run command in the shell
+Then you can go again to port 25000 of you master and see that there are more backends. Now all your operations will run just faster since cluster has more power.
 and see speedups.
 
 To shutdown cluster run 
