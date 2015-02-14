@@ -1,6 +1,6 @@
 ImpalaToGo is query engine optimized to work in cloud. It will enable you to query your data in s3 using local drives as cache.
 
-ImpalaToGo cluster is managed by a few scripts. They are stored in git repository https://github.com/ImpalaToGo/cluster
+ImpalaToGo cluster is managed by a few scripts. They are stored in git repository https://github.com/ImpalaToGo/i2g-controller . Аll you essentially will need to do just configure aws cli and give keys for S3 access.
 
 == Costs ==
 ImpalaTogo is completely free and there are no charges aside of expenses for running instances on Your AWS account. 
@@ -26,8 +26,8 @@ Default region name [None]: us-east-1
 Default output format [None]: text
 </pre>
 
-2. Clone control scripts. https://github.com/ImpalaToGo/cluster like this
-<pre> git clone https://github.com/ImpalaToGo/cluster </pre>
+2. Clone control scripts. like this
+<pre> git clone https://github.com/ImpalaToGo/i2g-controller.git </pre>
 
 3. Copy you key in form of Pem file into /cluster/ directory inside directory you just created.
 
