@@ -65,13 +65,8 @@ Go to cluster/ directory.
 run:
 ./start_cluster.sh 1 master
 
-and wait until it will be finished. If you got error like this: 
-<pre>Image: ami-xyzxxx is not available </pre> sorry we have new version of image
-please put this ami id: '''ami-78742110''' into the instance.config like this:
-
-<pre>
-IMAGE_ID=ami-78742110
-</pre>
+and wait until it will be finished. If you got error: '''Image: ami-xyzXXX is not available'''
+so we have newer version of image. Please edit '''instance.config''' file and change '''IMAGE_ID'''=ami-xyztXXX to '''ami-78742110'''
 
 In last line of your output you will find IP address of the server with ImpalaToGo master. Note it.
 
@@ -108,3 +103,4 @@ To shutdown cluster run
 from /home/ec2-user/cluster directory
 
 Do not hesitate to ask me any questions related to ImpalaToGo
+
