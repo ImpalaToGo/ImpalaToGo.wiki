@@ -1,7 +1,6 @@
 ImpalaToGo is query engine optimized to work in cloud. It will enable you to query your data in s3 using local drives as cache.
 
-ImpalaToGo cluster is managed by a few scripts. All of them are installed in ImpalaToGo_099_Control image 
-After starting it you will be able by just a few command provision ImpalaToGo cluster and use it.
+ImpalaToGo cluster is managed by a few scripts. They are stored in git repository https://github.com/ImpalaToGo/cluster
 
 == Costs ==
 ImpalaTogo is completely free and there are no charges aside of expenses for running instances on Your AWS account. 
@@ -18,15 +17,7 @@ Before you start controller please prepare the following:
 
 
 == Use ImpalaToGo controller ==
-
-1. Launch controller from AMI : ami-6881cb00  as m3.medium instance.
-
-2. Login into instance as ec2-user.
-
-3. Configure aws cli by running aws configure
-During configuration please give your keys. 
-Please also choose us-east-1 region and text output format.
-it should look like this:
+1. We need aws cli to be configured on you machine, with version no less then 1.7 . If it is not installed - please install and configure it. Our image is available on region us-east-1, so please make it default region. Just in case - configuration process looks like this:
 <pre>
 [ec2-user@ip-10-169-176-175 ~]$ aws configure
 AWS Access Key ID [None]: BKEIAJFKG7ULFQL3VGZA
@@ -35,15 +26,12 @@ Default region name [None]: us-east-1
 Default output format [None]: text
 </pre>
 
+2. Clone control scripts. https://github.com/ImpalaToGo/cluster like this
+<pre> git clone https://github.com/ImpalaToGo/cluster </pre>
 
-4. Copy you key in form of Pem file into /home/ec2-user/cluster/  directory.
+3. Copy you key in form of Pem file into /cluster/ directory inside directory you just created.
 
-I am doing it like this, just put DNS of your instance you just launched and use your pem key: 
-<pre>
-scp -i ImpalaToGo.pem ImpalaToGo.pem  ec2-user@ec2-54-205-129-14.compute-1.amazonaws.com:/home/ec2-user/cluster/
-</pre>
-
-5. go to /home/ec2-user directory and run 
+5. go to the the directory where you just cloned repository and run configuration script.
 <pre>./configure.sh  </pre>
 
 The configuration process looks like this:
@@ -61,14 +49,14 @@ This keys will be used to access data in S3. They are not must be the same keys 
 
 You can find everything you configured in file ~/cluster/resize.config
 
-here is also configured type of instances to be used. You can change it if you like. We suggest to use instance types with two ephimerial SSD drives. Our default instance type is m3.xlarge
+here is also configured type of instances to be used. You can change it if you like. We suggest to use instance types with two ephemerial SSD drives. Our default instance type is m3.xlarge
 
 
 Now all boring stuff is finished and you ready to launch cluster. Cluster is consists from one master node and number of slaves.
 You have to create master, use it if you like, and then add slaves as you need to get more speed.
 
 == To start master ==
-Go to /home/ec2-user/cluster/
+Go to cluster/ directory.
 
 run:
 ./start_cluster.sh 1 master
@@ -81,7 +69,7 @@ please put this ami id: '''ami-3ea6ec56''' into the resize.config like this:
 IMAGE_ID=ami-3ea6ec56
 </pre>
 
-Now our shortcoming - please go to your AWS console find this new instance and find its private and public dns. 
+In last line of your output you will find IP address of the server with ImpalaToGo master. Note it.
 
 To see your master running, go to your browser and type
 
@@ -90,7 +78,7 @@ YOU_MASTET_PUBLIC_DNS:25000
 you will see simple user interface. On the tab "backends" you can see how many servers are in your cluster. Now it should be only one.
 
 
-To use Your server - login to Your master instance as ec2-user and run 
+To use Your server - login to Your master instance as ec2-user, using key you put into cluster directory. Here you can run Impala shell.
 <pre>./shell.sh </pre>
 from your home directory. 
 
