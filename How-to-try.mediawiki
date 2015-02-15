@@ -27,7 +27,7 @@ Default output format [None]: text
 </pre>
 
 2. Clone control scripts. like this
-<pre> git clone git@github.com:ImpalaToGo/i2g-controller.git </pre>
+<pre> git clone https://github.com/ImpalaToGo/i2g-controller.git </pre>
 
 3. Copy you key in form of Pem file into /cluster/ directory inside directory you just created. Alternatively you can provide full path when requested by the step.
 
