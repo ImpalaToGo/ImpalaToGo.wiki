@@ -55,6 +55,10 @@ You can find everything you configured (and some more) in files into '''<cloned 
 
 here is also configured type of instances to be used. You can change it if you like. We suggest to use instance types with two ephemerial SSD drives. Our default instance type is m3.xlarge
 
+5. Please initialize folders we need by calling :
+<pre> sudo ./init_required_folders.sh <pre>
+
+
 
 Now all boring stuff is finished and you ready to launch cluster. Cluster is consists from one master node and number of slaves.
 You have to create master, use it if you like, and then add slaves as you need to get more speed.
