@@ -73,10 +73,13 @@ and wait until it will be finished. If you got error: '''Image: ami-xyzXXX is no
 so we have newer version of image. Please edit '''instance.config''' file and change '''IMAGE_ID'''=ami-xyztXXX to '''ami-78742110'''
 
 In last line of your output you will find IP address of the server with ImpalaToGo master. Note it.
+it looks like this:
+
+master node is started. YOUR MASTER NODE IS: '''54.205.184.134'''
 
 To see your master running, go to your browser and type
 
-YOU_MASTET_PUBLIC_DNS:25000
+YOU_MASTER_IP:25000
 
 you will see simple user interface. On the tab "backends" you can see how many servers are in your cluster. Now it should be only one.
 
