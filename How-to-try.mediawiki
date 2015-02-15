@@ -41,7 +41,7 @@ Configuring ImpalaToGo
 Please enter your access key BKEIAJFKG7ULFQL3VGZA
 Please enter your secret key M7NraLSpvGBCJ9118mAnczDlosPkuYxbXF2ckEx6Q
 Please enter your default s3 backet impalatogo   //comment: <name of you bucket, without s3 prefix>
-Please enter your key name ImpalaToGo
+Please enter your key name ImpalaToGo      // it is name of you key pair in aws
 please enter you key file name ImpalaToGo.pem //Comment: Full path to your key if it's not residing scripts directory.
 configuration finished. Please make sure that your key file ImpalaToGo.pem is sitting in /home/ec2-user/cluster directory
 </pre>
