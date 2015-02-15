@@ -29,9 +29,10 @@ Default output format [None]: text
 2. Clone control scripts. like this
 <pre> git clone https://github.com/ImpalaToGo/i2g-controller.git </pre>
 
-3. Copy you key in form of Pem file into /cluster/ directory inside directory you just created. Alternatively you can provide full path when requested by the step.
+3. Copy you key in form of Pem file into i2g-controller/cluster
+ directory. Alternatively you can provide full path to pem file when requested by the next step.
 
-5. go to the the directory where you just cloned repository and run configuration script.
+5. go to the the i2g-controller/cluster and run configuration script.
 <pre>./configure.sh  </pre>
 
 The configuration process looks like this:
@@ -103,4 +104,3 @@ To shutdown cluster run
 from /home/ec2-user/cluster directory
 
 Do not hesitate to ask me any questions related to ImpalaToGo
-
