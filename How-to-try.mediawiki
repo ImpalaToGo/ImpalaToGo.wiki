@@ -81,6 +81,8 @@ To see your master running, go to your browser and type
 
 YOU_MASTER_IP:25000
 
+it can take a few seconds until UI will became available..
+
 you will see simple user interface. On the tab "backends" you can see how many servers are in your cluster. Now it should be only one.
 
 
