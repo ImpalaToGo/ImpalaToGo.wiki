@@ -16,7 +16,7 @@ Before you start controller please prepare the following:
 3. Name of the s3 bucket with data - if you do not have we will suggest ours later.
 
 
-== Use ImpalaToGo controller ==
+== Prepare ImpalaToGo controller ==
 1. We need aws cli to be configured on you machine, with version no less then 1.7 . If it is not installed - please install and configure it. Our image is available on region us-east-1, so please make it default region. Just in case - configuration process looks like this:
 <pre>
 [ec2-user@ip-10-169-176-175 ~]$ aws configure
@@ -37,28 +37,22 @@ Default output format [None]: text
 The configuration process looks like this:
 <pre>
 [ec2-user@ip-10-169-176-175 ~]$ ./configure.sh 
-Configuring ImpalaToGo
-Please enter your access key BKEIAJFKG7ULFQL3VGZA
-Please enter your secret key M7NraLSpvGBCJ9118mAnczDlosPkuYxbXF2ckEx6Q
-Please enter your default s3 backet impalatogo   //comment: <name of you bucket, without s3 prefix>
-Please enter your key name ImpalaToGo      // it is name of you key pair in aws
-please enter you key file name ImpalaToGo.pem //Comment: Full path to your key if it's not residing scripts directory.
-configuration finished. Please make sure that your key file ImpalaToGo.pem is sitting in /home/ec2-user/cluster directory
+Starting Impala2go configuration.
+Creating required folders. This may ask your sudo password.[sudo] password for username: 
+- Done
+Please enter aws access key (Configured: ): BKEIAJFKG7ULFQL3VGZA
+Please enter aws secret key (Configured: *****): M7NraLSpvGBCJ9118mAnczDlosPkuYxbXF2ckEx6Q
+Please enter default s3 bucket (Configured: ): impalatogo   //comment: <name of you bucket, without s3 prefix>
+Please enter you key file name (Configured: /home/username/.ssh/old-key.pem): ~/.ssh/ImpalaToGo.pem //Comment: Full path to your key if it's not residing scripts directory.
+Configuration skript finished successfuly.
 </pre>
 This keys will be used to access data in S3. They are not must be the same keys as you give to aws cli
 
 You can find everything you configured (and some more) in files into '''<cloned path>/cluster/''' directory:
-*'''instance.config'''       - type of instance and AMI id
+*'''instance.config'''       - type of instance and AMI id. You can change it if you like. We suggest to use instance types with two or more ephemerial SSD drives (they will be in  raid-0). Our default instance type is m3.xlarge
 *'''instance_key.config'''   - Name and path of private key for access new instances
 *'''s3.config'''             - AWS credentials for S3 access (key, secret and bucket URL)
-*resize.config         - Paths used by Impala2go. Read it this if your devops is curious.
-
-here is also configured type of instances to be used. You can change it if you like. We suggest to use instance types with two ephemerial SSD drives. Our default instance type is m3.xlarge
-
-5. Please initialize folders we need by calling :
-<pre> sudo ./init_required_folders.sh </pre>
-
-
+* *.config         - Some other configs used by Impala2go. No need to deal with. Read this if your devops is curious.
 
 Now all boring stuff is finished and you ready to launch cluster. Cluster is consists from one master node and number of slaves.
 You have to create master, use it if you like, and then add slaves as you need to get more speed.
