@@ -40,7 +40,7 @@ The configuration process looks like this:
 Starting Impala2go configuration.
 Creating required folders. This may ask your sudo password.[sudo] password for username: 
 - Done
-Please enter aws access key (Configured: ): BKEIAJFKG7ULFQL3VGZA
+Please enter aws access key (Configured: ): BKEIAJFKG7ULFQL3VGBA
 Please enter aws secret key (Configured: *****): M7NraLSpvGBCJ9118mAnczDlosPkuYxbXF2ckEx6Q
 Please enter default s3 bucket (Configured: ): impalatogo   //comment: <name of you bucket, without s3 prefix>
 Please enter you key file name (Configured: /home/username/.ssh/old-key.pem): ~/.ssh/ImpalaToGo.pem //Comment: Full path to your key if it's not residing scripts directory.
