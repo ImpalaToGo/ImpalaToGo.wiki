@@ -9,6 +9,7 @@ Easy option to connect impala to remote storage will strip loose data locality.
 We decided that introduction of caching layer will do. In one hand it enable us to work with any DFS, in other - provide data locality. Introduction of caching layer also give big advantage when working with S3 or other cloud storage.
 
 In a nutshell design of our caching layer is to use local disks for the caching and use consistent hash algorithm for data placement. Why disks and not memory? Bandwidth of a few good SSD disks is better than 10 GB etherner, leave alone 1 GB. More then that - even single HDD drive is usually faster then S3 connection. So disks are faster then remote storage and thus might play the role as a cache. In the same time - disk space is much bigger then RAM.
+We also think that bandwidth of a few good SSD disks is enough to keep CPU busy, when we are doing analytic data processing.
 
 Lets see how ImpalaToGo works.
 
