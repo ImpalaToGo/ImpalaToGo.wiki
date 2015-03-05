@@ -22,6 +22,7 @@ Here we do the trick. We do not turn to DFS, but use ''consistent hashing'' to t
 Now all plan fragments are generated and sent to nodes. Here is a place to another our change. Instead of going to HDFS, as it used to be we do the following:
 * Check if data already in our cache. If so - we open local file
 * If data is not here - we run async process of downloading it from remote DFS to local drive.
+* If there is no space to be freed  (all files are in use) we return stream to the remote file, without caching.
 
 How cache is organized? It is simply directory structure resembling remote DFS, starting by default in /var/cache/impalatogo
 
