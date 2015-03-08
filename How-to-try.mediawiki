@@ -21,6 +21,8 @@ Just put this template and follow the wizard:
 
 https://s3.amazonaws.com/cf-templates-172a24poff7on-us-east-1/20150640FX-simplel_impala2go_cluster.template
 
+After cluster will be ready in the "output" tab you will find information how to access the cluster.
+
 == Prepare ImpalaToGo controller ==
 1. We need aws cli to be configured on you machine, with version no less then 1.7 . If it is not installed - please install and configure it. Our image is available on region us-east-1, so please make it default region. Just in case - configuration process looks like this:
 <pre>
