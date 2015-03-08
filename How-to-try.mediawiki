@@ -15,6 +15,11 @@ Before you start controller please prepare the following:
 
 3. Name of the s3 bucket with data - if you do not have we will suggest ours later.
 
+== Using CloudFormation ==
+
+Just put this template and follow the wizard:
+
+https://s3.amazonaws.com/cf-templates-172a24poff7on-us-east-1/20150640FX-simplel_impala2go_cluster.template
 
 == Prepare ImpalaToGo controller ==
 1. We need aws cli to be configured on you machine, with version no less then 1.7 . If it is not installed - please install and configure it. Our image is available on region us-east-1, so please make it default region. Just in case - configuration process looks like this:
