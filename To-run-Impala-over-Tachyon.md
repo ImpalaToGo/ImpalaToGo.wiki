@@ -164,7 +164,7 @@ where ${TACHYON_VERSION} is the current Tachyon master version. See https://gith
       $ cd tachyon
       $ cp conf/tachyon-env.sh.template conf/tachyon-env.sh
       $ ./bin/tachyon format
-      $ ./bin/tachyon-start.sh slave SudoMount
+      $ ./bin/tachyon-start.sh worker SudoMount
       ```
      
    Check Tachyon alivness :
