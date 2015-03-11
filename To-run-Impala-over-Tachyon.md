@@ -8,16 +8,16 @@ Impala integrates with Tachyon as with a new filesystem (tachyon://)
 where ${TACHYON_VERSION} is the current Tachyon master version. See https://github.com/amplab/tachyon
 
 
-1. ####Make changes in configuration files.
+1. ####Make changes in configuration files on Impala node.
     > In core-site.xml, filesystem should be set to tachyon:// and the tachyon implementation of hadoop.FileSystem       should be specified
    ```xml
      <property>
        <name>fs.defaultFS</name>
-       <value>tachyon://localhost:19998</value>
+       <value>tachyon://host_running_tachyon_master_DNS:19998</value>
      </property>
      <property>
        <name>fs.default.name</name>
-       <value>tachyon://localhost:19998</value>
+       <value>tachyon://host_running_tachyon_master_DNS:19998</value>
        <description>The name of the default file system.  A URI whose scheme and authority determine the  FileSystem implementation.</description>
      </property>
      <property>
@@ -27,6 +27,12 @@ where ${TACHYON_VERSION} is the current Tachyon master version. See https://gith
    ```
 
 2. ####Edit tachyon/conf/tachyon-env.sh
+    > set TACHYON_MASTER_ADDRESS environment variable to host-running-Tachyon-master-DNS 
+
+   ```bash
+     export TACHYON_MASTER_ADDRESS=host_running_tachyon_master_DNS
+   ```   
+
     > change **TACHYON_UNDERFS_ADDRESS** - set to the underlying dfs address. 
    For s3, add key id and secret key to **TACHYON_JAVA_OPTS** :
 
@@ -67,7 +73,7 @@ where ${TACHYON_VERSION} is the current Tachyon master version. See https://gith
    fi
    
    export JAVA="$JAVA_HOME/bin/java"
-   export TACHYON_MASTER_ADDRESS=localhost
+   export TACHYON_MASTER_ADDRESS=host_running_tachyon_master_DNS
    export TACHYON_UNDERFS_ADDRESS=s3n://amazon_bucket
    # for hdfs, uncomment this --> export TACHYON_UNDERFS_ADDRESS=hdfs://localhost:9000
    export TACHYON_WORKER_MEMORY_SIZE=0.5GB
@@ -145,9 +151,25 @@ where ${TACHYON_VERSION} is the current Tachyon master version. See https://gith
    $ ./bin/tachyon format
    $ ./bin/tachyon-start.sh local
    ```
+   Or if this is a cluster:
+   master node:
+   ```bash
+   $ cd tachyon
+   $ cp conf/tachyon-env.sh.template conf/tachyon-env.sh
+   $ ./bin/tachyon format
+   $ ./bin/tachyon-start.sh master
+   ```
+
+   worker node:
+   ```bash
+   $ cd tachyon
+   $ cp conf/tachyon-env.sh.template conf/tachyon-env.sh
+   $ ./bin/tachyon format
+   $ ./bin/tachyon-start.sh slave SudoMount
+
    Check Tachyon alivness :
    - via web interface:
-     **http://localhost:19999**
+     **http://host-running-Tachyon-master-or-slave-DNS:19999**
    - logs :
      **tachyon/logs**
    
@@ -172,4 +194,4 @@ where ${TACHYON_VERSION} is the current Tachyon master version. See https://gith
        -be_port=${IMPALA_BACKEND_PORT}"
    ```
 
-7. ####Run ImpalaToGo services
+7. ####Run ImpalaToGo services on Impala nodes
