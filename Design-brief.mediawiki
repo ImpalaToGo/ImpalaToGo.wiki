@@ -1,32 +1,28 @@
-In this page we describe design of ImpalaToGo. We will not describe whole Impala, but only describe parts relevant to changes we did.
+In this page we describe the design of ImpalaToGo. We will not describe the whole of Impala, but only describe parts relevant to the changes we have made.
 <br>
-The goal is to make Impala independent from Hadoop. 
-Main Impala's hadoop dependency is HDFS. 
-So we had a hard question - what should be HDFS replacement? We do not see any other DFS to be significantly better then HDFS. 
+Our goal was to make Impala independent from Hadoop.
+The main reason for Impala's dependency on Hadoop is HDFS. So we asked a hard question - what should replace HDFS? We did not see any other DFS that was significantly better than HDFS.
 
-Easy option to connect impala to remote storage will strip loose data locality. 
+An easy option was to connect Impala to a remote storage, which would strip loose the data’s locality.
 
-We decided that introduction of caching layer will do. In one hand it enable us to work with any DFS, in other - provide data locality. Introduction of caching layer also give big advantage when working with S3 or other cloud storage.
+We decided that introducing a caching layer would do this. On one hand it enabled us to work with any DFS, on the other hand it provided a new data locality. The introduction of a caching layer also gave us big advantages when working with S3 or other Cloud storage systems.
 
-In a nutshell design of our caching layer is to use local disks for the caching and use consistent hash algorithm for data placement. Why disks and not memory? Bandwidth of a few good SSD disks is better than 10 GB etherner, leave alone 1 GB. More then that - even single HDD drive is usually faster then S3 connection. So disks are faster then remote storage and thus might play the role as a cache. In the same time - disk space is much bigger then RAM.
-We also think that bandwidth of a few good SSD disks is enough to keep CPU busy, when we are doing analytic data processing.
+In a nutshell, our caching layer was designed to use local disks for caching and use a consistent hash algorithm for data placement. Why did we use disks and not memory? The bandwidth of a few good SSD disks is better than a 10 GB Ethernet, let alone 1 GB. More than that, even a single HDD drive is usually faster than an S3 connection. Disks are faster than remote storage and thus can play the role of a cache. At the same time disks offer much greater storage space than RAM. We also think that the bandwidth of a few good SSD disks is enough to keep a CPU busy when we are doing analytic data processing.
 
-Lets see how ImpalaToGo works.
+Let's see how ImpalaToGo works.
 
-In first stage SQL is parsed and translated into query plan.  Query plan has a tree structure.
-In the lower layer of plan tree there are scan nodes. These scan nodes work with specific ranges in the data. To create correct scan nodes planner needs a list of files to be processed. In original Impala this information is read from HDFS. Here we simply change HDFS back to generic DFS interface. Or to be precise we just remove check that DFS is indeed HDFS as Impala used to do.
+In the first stage SQL is parsed and translated into a query plan. The query plan has a tree structure. On the lower layer of the tree plan there are scan nodes. These scan nodes work with specific ranges in the data. To create the correct scan nodes the planner needs a list of files to be processed. In the original version of Impala this information was read from HDFS. Here we simply changed HDFS back to a generic DFS interface. Or to be precise we just removed the check that the DFS is indeed HDFS, as Impala used to do.
 
-In difference with usual single server databases, MPP database have to split work among cluster nodes. In Impala code these units of work called plan fragments. 
-Now we have to recall that Impala wants to achieve data locality. To do so it used to ask HDFS about data locations.
-Here we do the trick. We do not turn to DFS, but use ''consistent hashing'' to tell "where we want this data to be cached". As a result for the same file the same node is selected. 
+In contrast with usual single-server databases, an MPP database has to split work among cluster nodes. In Impala code these units of work are called plan fragments. Now we must recall that Impala wants to achieve data locality. To do so it used to ask HDFS about data locations. Here comes the trick. In this case we do not turn to DFS, but use consistent hashing to tell the database "where we want this data to be cached." As a result the same file is selected for the same node.
 
-Now all plan fragments are generated and sent to nodes. Here is a place to another our change. Instead of going to HDFS, as it used to be we do the following:
-* Check if data already in our cache. If so - we open local file
-* If data is not here - we run async process of downloading it from remote DFS to local drive.
-* If there is no space to be freed  (all files are in use) we return stream to the remote file, without caching.
+Now all the plan fragments are generated and sent to the nodes. Here another change takes place. Instead of going to HDFS, as it used to, we do the following:
+* Check if the data is already in our cache. If so, we open a local file.
+* If the data is not already there we run a sync process, downloading it from the remote DFS to the local drive.
+* If there is no free space (all files are in use) we return streaming to the remote file, without caching.
 
-How writes works? We do it differently for HDFS and for S3. For HDFS we preserve original mechanism of writing temporary files for the new data and then "almost atomically" rename them.  When underlying storage is S3 rename is as expensive as copy. So in this case we write new files right to their place.
 
-How cache is organized? It is simply directory structure resembling remote DFS, starting by default in /var/cache/impalatogo
+How does writing work? We do it differently for HDFS and for S3. For HDFS we preserve the original mechanism of writing temporary files for the new data and then "almost atomically" renaming them. When the underlying storage is S3, renaming is as expensive as copying. So in this case we write new files in their place.
 
-So when we have cluster - directory structure on all nodes is similar, but each one contains different subset of files.
+How is the cache organized? Its simple directory structure resembles remote DFS, starting by default in /var/cache/impalatogo.
+
+When we have a cluster, the directory structure in all nodes is similar but each one contains a different subset of files.
