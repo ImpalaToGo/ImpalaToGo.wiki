@@ -151,22 +151,22 @@ where ${TACHYON_VERSION} is the current Tachyon master version. See https://gith
    $ ./bin/tachyon format
    $ ./bin/tachyon-start.sh local
    ```
-   Or if this is a cluster:
-   master node:
-   ```bash
-   $ cd tachyon
-   $ cp conf/tachyon-env.sh.template conf/tachyon-env.sh
-   $ ./bin/tachyon format
-   $ ./bin/tachyon-start.sh master
-   ```
-
-   worker node:
-   ```bash
-   $ cd tachyon
-   $ cp conf/tachyon-env.sh.template conf/tachyon-env.sh
-   $ ./bin/tachyon format
-   $ ./bin/tachyon-start.sh slave SudoMount
-
+    > Or if this is a cluster:
+      **master node**:
+      ```bash
+      $ cd tachyon
+      $ cp conf/tachyon-env.sh.template conf/tachyon-env.sh
+      $ ./bin/tachyon format
+      $ ./bin/tachyon-start.sh master
+      ```
+      **worker node**:
+      ```bash
+      $ cd tachyon
+      $ cp conf/tachyon-env.sh.template conf/tachyon-env.sh
+      $ ./bin/tachyon format
+      $ ./bin/tachyon-start.sh slave SudoMount
+      ```
+     
    Check Tachyon alivness :
    - via web interface:
      **http://host-running-Tachyon-master-or-slave-DNS:19999**
