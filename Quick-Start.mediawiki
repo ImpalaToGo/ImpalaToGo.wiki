@@ -1,9 +1,13 @@
 ImpalaToGo Quick Start
 
 1. Go to CloudFormation services 
+
 2. Press "create stack" button
+
 3. Give name to the stack - for example "ImpalaToGo"
+
 4. select  radio button "specify an Amazon s3 template URL"
+
 And copy-paste this url to there:
 
 <pre>https://s3.amazonaws.com/impalatogo/cluster_template/simplel_impala2go_cluster.template </pre>
