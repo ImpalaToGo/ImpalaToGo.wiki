@@ -1,4 +1,3 @@
-ImpalaToGo Quick Start
 
 1. Go to CloudFormation services 
 
@@ -15,18 +14,27 @@ And copy-paste this url to there:
 
 5. Press next.
 On the next page: 
-ClusterCapacity : Put 1 or more. For the beginning - start with 2-3 </br>
-ClusterID : Put some name for the cluster, let say “ImpalaToGoCluster” </br>
-I2gInstanceType : Select instance type. For the beginning : m3.large is fine </br>
-KeyName : select pem key which you have in your disposal. If you do not have any – create one and get  </br>back to this wizard. </br>
+ClusterCapacity : Put 1 or more. For the beginning - start with 2-3 
+
+ClusterID : Put some name for the cluster, let say “ImpalaToGoCluster” 
+
+I2gInstanceType : Select instance type. For the beginning : m3.large is fine 
+
+KeyName : select pem key which you have in your disposal. If you do not have any – create one and get  back to this wizard. 
+
 S3AccessKeyID, S3AccessSecretKey : keys to access your data in s3. Please generate keys without slashes.
+
 S3Bucket: Place where you data is sitting. It should be S3N URL. If you want to try our example data, enter  s3n://impalatogopoc
 
 6. press next
 Optionally specify some key to identify your instances. For example put :  
+
 Key: Name
+
 Value: ImpalaToGoPOC
+
 7. press next
+
 8. Press “Create Cluster”
 
 Now you have to wait for the cluster to be ready – it is 
