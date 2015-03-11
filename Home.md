@@ -1,18 +1,16 @@
-Welcome to the ImpalaToGo wiki!
-ImpalaToGo is query engine capable to give you efficient SQL processing, despite separating storage tier and computing cluster.
-ImpalaToGo is based on Cloudera Impala sources with several changes.
-* It is disconnected from Hadoop HDFS. You can run it on machines without HDFS running. 
-* It reads data from S3 or remote HDFS and use local disks to cache it. Actually - any DFS will do.
+Welcome to the ImpalaToGo wiki! ImpalaToGo is a query engine capable of giving you efficient SQL processing, despite a separate storage tier and computing cluster. ImpalaToGo is based on Cloudera Impala sources, but with several changes:
+* It is disconnected from Hadoop HDFS. You can run it on machines without having to run HDFS. 
+* It reads data from S3 or remote HDFS and uses local disks to cache it. Actually, - any DFS will do.
 
-In the rest things it is Impala as is with its pros and cons.
+The rest of its functions share the same pros and cons as Impala.
 
-So when it is useful?
+So, when is it useful?
 
-First - if you have data on s3 - ImpalaToGo can work with it, and will do its best to cache data on local drives. So now You free from writing own scripts to keep hot part of data to local HDFS.
+If you have data on S3 - ImpalaToGo can work with it,- and will do its best to cache data on local drives. So now you no longer need to write your own scripts in order to keep hot parts of your data in your local HDFS.
 
-Second - if you have Your data on HDFS but for some reason do not want to run Impala on the same cluster. Possible reasons are :
-* Your hadoop cluster has version of CDH or other distribution which does not include impala.
-* There is not enough free RAM on Your hadoop cluster. 
+If you have data on HDFS, but for some reason do not want to run Impala on the same cluster. Possible reasons for this are:
+* Your Hadoop cluster has a version of CDH or another distribution that does not include Impala.
+* There is not enough free RAM on your Hadoop cluster.
 
 
 
