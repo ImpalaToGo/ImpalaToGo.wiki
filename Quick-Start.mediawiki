@@ -14,7 +14,7 @@ And copy-paste this url to there:
 
 5. Press next.
 On the next page: 
-ClusterCapacity : Put 1 or more. For the beginning - start with 2-3 
+''ClusterCapacity'' : Put 1 or more. For the beginning - start with 2-3 
 
 ClusterID : Put some name for the cluster, let say “ImpalaToGoCluster” 
 
