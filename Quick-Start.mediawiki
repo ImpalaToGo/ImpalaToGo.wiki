@@ -1,7 +1,7 @@
 
-1. Go to CloudFormation services 
+1. Go to [https://console.aws.amazon.com/cloudformation/home CloudFormation] services 
 
-2. Press "create stack" button
+2. Press "[https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/new create stack]" button
 
 3. Give name to the stack - for example "ImpalaToGo"
 
