@@ -37,7 +37,7 @@ Value: ImpalaToGoPOC
 
 8. Press “Create Cluster”
 
-Now you have to wait for the cluster to be ready – it is 
+Now you have to wait for the cluster to be ready – it will take a few minutes. Most of this time - waiting for amazon instances.
 
 
 To get cluster information – go to the “output” tab of your stack.
