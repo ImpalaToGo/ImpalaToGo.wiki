@@ -9,7 +9,7 @@
 
 And copy-paste this url to there:
 
-<pre>https://s3.amazonaws.com/impalatogo/cluster_template/simplel_impala2go_cluster.template </pre>
+<pre>https://s3.amazonaws.com/impalatogo/cluster_template/simple_impala2go_cluster.template </pre>
 
 
 5. Press next.
