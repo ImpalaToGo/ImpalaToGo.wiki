@@ -1,31 +1,30 @@
 
 1. Go to [https://console.aws.amazon.com/cloudformation/home CloudFormation] services 
 
-2. Press "[https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/new create stack]" button
+2. Press the "[https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks/new Create Stack]" button
 
-3. Give name to the stack - for example "ImpalaToGo"
+3. Name the stack - for example "ImpalaToGo"
 
-4. select  radio button "specify an Amazon s3 template URL"
+4. Select the "specify an Amazon s3 template URL" radio button
 
-And copy-paste this url to there:
+Copy than paste this url there:
 
 <pre>https://s3.amazonaws.com/impalatogo/cluster_template/simple_impala2go_cluster.template </pre>
-
 
 5. Press next.
 On the next page: 
 
-'''ClusterCapacity''' : Put 1 or more. For the beginning - start with 2-3 
+'''ClusterCapacity''' : Enter 1 or more. For the beginning - start with 2-3 
 
-'''ClusterID''': Put some name for the cluster, let say “ImpalaToGoCluster” 
+'''ClusterID''': Name the cluster, let say “ImpalaToGoCluster” 
 
-'''I2gInstanceType''': Select instance type. For the beginning: m3.large is fine 
+'''I2gInstanceType''': Select instance type. To start with '''m3.large''' is fine 
 
-'''KeyName''': select pem key which you have in your disposal. If you do not have any – create one and get  back to this wizard. 
+'''KeyName''': Select the pem key that you have at your disposal. If you do not have any key – create one then return to this wizard. 
 
 '''S3AccessKeyID''', '''S3AccessSecretKey''': Keys to access your data in s3. Please generate keys without slashes.
 
-'''S3Bucket''': Place where you data is sitting. It should be S3N URL. If you want to try our example data, enter  s3n://impalatogopoc
+'''S3Bucket''': Place where you data is kept. It should be S3N URL. If you wish to try our sample data, enter  '''s3n://impalatogopoc'''
 
 6. Press next
 Optionally specify some key to identify your instances. For example put :  
@@ -37,16 +36,17 @@ Value: ImpalaToGoPOC
 
 8. Press “Create Cluster”
 
-Now you have to wait for the cluster to be ready – it will take a few minutes. Most of this time - waiting for amazon instances.
+Now you have to wait for the cluster to be ready – it will take a few minutes. Most of this time is spent waiting for Amazon instances.
 
+To get cluster information – go to the “Output” tab of your stack.
+You will find there a URL to login, a URL for JDBC and a DNS name of Master node (MasterDNS).
 
-To get cluster information – go to the “output” tab of your stack.
-You will find there URL to login, URL for JDBC and MasterDNS
-
-You can login to MasterDNS using ec2-user and key you selected. 
+You can login to Master node using its DNS,  ec2-user and the key you selected. 
+For example:
+<pre>ssh -i <path to your key> ec2-user@<MasterDNS></pre>
 Here you can run impala shell like this:
-./shell.sh 
+<pre>./shell.sh </pre>
 
-and then you can try this sample usage:
+Then you can try out this sample:
 
 https://github.com/ImpalaToGo/ImpalaToGo/wiki/Sample-usage
