@@ -206,3 +206,6 @@ where ${TACHYON_VERSION} is the current Tachyon master version. See https://gith
       ```bash
        ./bin/tachyon tfs copyToLocalAlternative tachyon://localhost:19998/tpcds1/item1/xaa.data   /home/elenav/temp/xaa.data
       ```
+
+9. ####Tachyon on cluster machines:
+    > By default, Tachyon master uses port 19998 for its listening service and port 19999 for web application. Tachyon worker uses ports 29998 and 29999, respectively. To be sure Tachyon services are accessible, configure network security rules, inbound TCP, for these ports.
