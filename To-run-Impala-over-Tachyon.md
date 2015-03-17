@@ -195,3 +195,14 @@ where ${TACHYON_VERSION} is the current Tachyon master version. See https://gith
    ```
 
 7. ####Run ImpalaToGo services on Impala nodes
+
+8. ####Try your Tachyon from its shell
+    > Run some shell commands to check Tachyon:    
+      1) make sync of metadata - from remote dfs to Tachyon fs:
+      ```bash
+       ./bin/tachyon loadufs tachyon://localhost:19998/tpcds1 s3n://impalatogopoc/tpcds1
+      ```
+      2) Copy file locally while caching it:
+      ```bash
+       ./bin/tachyon tfs copyToLocalAlternative tachyon://localhost:19998/tpcds1/item1/xaa.data   /home/elenav/temp/xaa.data
+      ```
