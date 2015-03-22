@@ -8,7 +8,7 @@ Obtain the ODBC driver from [http://go.cloudera.com/odbc-driver-hive-impala.html
 To configure ODBC source do the following:<br/>
 *Open ODBC Administration console (32 or 64 bit according to particular system)
 *Choose "System DSN" tab.
-*Select "Sample Cloudera Impala DSN". In case there is no such record it's either in "User DSN" or cloudera driver is not installed propely.
+*Select "Sample Cloudera Impala DSN". In case there is no such record it's either in "User DSN" or cloudera driver is not installed propely. You can rename it if you wish.
 *Press "Configure" button on the left
 *Configure '''Host''' value with '''MasterDNS''' value from Cloud Formation output (see above)
 *Select '''No Authentication''' in '''Authentication -> Mechanism'''
@@ -18,5 +18,6 @@ To configure ODBC source do the following:<br/>
 *Go to '''Data->Connect To Data''' menu or press '''Ctrl-D'''.
 *Select '''Other Databases (ODBC)''' at the bottom of the list
 *In '''Connect using''' section select '''DSN:''' and '''Sample Cloudera Impala DSN''' if you didn't rename it in prior step.
-*Press '''Connect''. If DSN Configured correctly, Tableau will run some queries. Press '''OK''' to finish the process
+*Press '''Connect'''. If DSN Configured correctly, Tableau will run some queries.
+*Press '''OK''' to finish the process
 *Now you're ready to analyze data with Tableau Desktop.
