@@ -47,6 +47,7 @@ For example:
 Here you can run impala shell like this:
 <pre>./shell.sh </pre>
 
-Then you can try out this sample:
-
-https://github.com/ImpalaToGo/ImpalaToGo/wiki/Sample-usage
+Then you can try out this sample in CLI:
+https://github.com/ImpalaToGo/ImpalaToGo/wiki/Sample-usage <br/>
+Or connect analitic tool, like Tableau:<br/>
+https://github.com/ImpalaToGo/ImpalaToGo/wiki/How-to-Connect-Tableau
