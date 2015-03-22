@@ -1,0 +1,22 @@
+= Start ImpalaToGo Cluster =
+Following instruction at [https://github.com/ImpalaToGo/ImpalaToGo/wiki/Quick-Start Quick Start] page.<br/>
+You'll need '''MasterDNS''' value from CloudFormation stack output
+= Create table from the data =
+You can either use our [https://github.com/ImpalaToGo/ImpalaToGo/wiki/Sample-usage Sample usage] or create your own tables
+= Install and configure ODBC driver for Impala=
+Obtain the ODBC driver from [http://go.cloudera.com/odbc-driver-hive-impala.html Coudera] site and [http://www.cloudera.com/content/cloudera/en/documentation/connectors/latest/PDF/Cloudera-ODBC-Driver-for-Impala-Install-Guide.pdf Install] it.<br/>
+To configure ODBC source do the following:<br/>
+*Open ODBC Administration console (32 or 64 bit according to particular system)
+*Choose "System DSN" tab.
+*Select "Sample Cloudera Impala DSN". In case there is no such record it's either in "User DSN" or cloudera driver is not installed propely.
+*Press "Configure" button on the left
+*Configure '''Host''' value with '''MasterDNS''' value from Cloud Formation output (see above)
+*Select '''No Authentication''' in '''Authentication -> Mechanism'''
+*Pres '''Test''' button below and if it passed press '''OK'''
+= Install and Configure Tableau =
+*[http://www.tableau.com/products/desktop/download-now Download Tableau Desktop] and install according their instructions
+*Go to '''Data->Connect To Data''' menu or press '''Ctrl-D'''.
+*Select '''Other Databases (ODBC)''' at the bottom of the list
+*In '''Connect using''' section select '''DSN:''' and '''Sample Cloudera Impala DSN''' if you didn't rename it in prior step.
+*Press '''Connect''. If DSN Configured correctly, Tableau will run some queries. Press '''OK''' to finish the process
+*Now you're ready to analyze data with Tableau Desktop.
