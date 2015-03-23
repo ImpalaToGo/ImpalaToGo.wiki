@@ -194,7 +194,13 @@ where ${TACHYON_VERSION} is the current Tachyon master version. See https://gith
        -be_port=${IMPALA_BACKEND_PORT}"
    ```
 
-7. ####Run ImpalaToGo services on Impala nodes
+7. ####Give Tachyon worker a permission to its local folder 
+    > On each Tachyon worker node, run: 
+   ```bash
+   sudo chmod -R 777 /mnt/ramdisk/tachyonworker/
+   ```
+
+8. ####Run ImpalaToGo services on Impala nodes
 
 8. ####Try your Tachyon from its shell
     > Run some shell commands to check Tachyon:    
