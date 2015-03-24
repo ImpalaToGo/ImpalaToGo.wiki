@@ -1,7 +1,7 @@
-To run Impala over Tachyon
+To run ImpalaToGo over Tachyon
 ----
 
-Impala integrates with Tachyon as with a new filesystem (tachyon://)
+ImpalaToGo integrates with Tachyon as with a new filesystem (tachyon://)
 
 0. ####Tachyon version
     > Version to use is located under ${IMPALA_HOME}/thirdparty/tachyon-${TACHYON_VERSION}
