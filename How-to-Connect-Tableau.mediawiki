@@ -20,4 +20,4 @@ To configure ODBC source do the following:<br/>
 *In '''Connect using''' section select '''DSN:''' and '''Sample Cloudera Impala DSN''' if you didn't rename it in prior step.
 *Press '''Connect'''. If DSN Configured correctly, Tableau will run some queries.
 *Press '''OK''' to finish the process
-*Now you're ready to analyze data with Tableau Desktop.
+*Now you're ready to analyze data with Tableau Desktop using the strength of cloud-based ImpalaToGo.
