@@ -5,14 +5,14 @@ query's where clause, only relevant partitions are scanned, thus giving strong p
 
 Lets try very specific task, which we will solve with partitions.
 
-We have data for some table which lives in two sub-directories:
+Lets assume that we have data for some table which resides in two sub-directories:
 
 Base/Day1 and Base/Day2
 
-lets assume that our table does not contain column "Day", but in Base/Day1 we have data related to Day=1 and second have data Day=2.
+lets also assume that our table does not contain column "Day", but in Base/Day1 we have data related to Day=1 and other directory have data for Day=2.
 
 So how we access it with Impala or ImpalaToGo?
-our naive create external table might looks like :
+our naive create external table statement might looks like :
 <pre>
 create external table Events (
 Field1 int,
