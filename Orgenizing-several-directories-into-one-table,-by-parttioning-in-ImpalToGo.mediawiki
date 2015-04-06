@@ -4,46 +4,48 @@ Important to note, that we split table into parts by value of some column. Then 
 query's where clause, only relevant partitions are scanned, thus giving strong performance gain.
 
 Lets try very specific task, which we will solve with partitions.
+The example is based on '''s3n://partitioned-data/base/''' example, so all queries on this page should run as is.
 
 Lets assume that we have data for some table which resides in two sub-directories:
 
-Base/Day1 and Base/Day2
+Base/Day1 and Base/Day2 (and Day3 in our sample data)
 
-lets also assume that our table does not contain column "Day", but in Base/Day1 we have data related to Day=1 and other directory have data for Day=2.
+Lets also assume that our table does not contain column "Day", but in Base/Day1 we have data related to Day=1 and the second directory have data for Day=2 and so on.
 
 So how we access it with Impala or ImpalaToGo?
-our naive create external table statement might looks like :
+The naive approach is to create external table statement might looks like:
 <pre>
-create external table Events (
-Field1 int,
-Field2 String
-) ROW FORMAT DELIMITED fields terminated BY ',' lines terminated BY '\n' location 's3n/ourbucket/Base/';
+create external table events (
+str String,
+num int
+) ROW FORMAT DELIMITED fields terminated BY ',' lines terminated BY '\n' location 's3n://partitioned-data/base/';
 </pre>
-If we run select count(*) from Events; we got zero results.
-It happens because sub-directories are not scanned by default. Only when they are part of the partitions.
+Now '''select count(*) from Events;''' will return 0, because sub-directories are not scanned by default. Only when they are part of the partitions.
 
-So, how to solve it?
+To solve it we need to configure partitions.
 
-1. We have to redefine our table as following : 
+1. Let's redefine our table as following : 
 <pre>
-create external table Events (
-Field1 int,
-Field2 String
-) partitioned by (Day int) ROW FORMAT DELIMITED fields terminated BY ',' lines terminated BY '\n' location 's3n/ourbucket/Base/';
+drop table events;
+create external table events (
+str String,
+num int
+) partitioned by (Day int) ROW FORMAT DELIMITED fields terminated BY ',' lines terminated BY '\n' location 's3n://partitioned-data/base/';
 </pre>
-If we try select count(*) now, we get zero again... Now we have to add partitions explicitly.
+Now '''select count(*) from events;''' still returns zero, because partitions should be added explicitly.
 <pre>
-alter table Events add partition (Day=1) location "s3n://ourbucket/Base/Day1";
-alter table Events add partition (Day=2) location "s3n://ourbucket/Base/Day2";
+alter table events add partition (Day=1) location 's3n://partitioned-data/base/day1';
+alter table events add partition (Day=2) location 's3n://partitioned-data/base/day2';
+alter table events add partition (Day=3) location 's3n://partitioned-data/base/day3';
 </pre>
 
-Now lets see what we got, assuming we have 1000 records in each directory.
+In theis example there are 10000 records in each directory (in one file per dir).
 
-Select count(*) from events; returns 2000
+'''select count(*) from events;''' returns 30000
 
-Select count(*) from events where Day=1  returns 1000, and, what is very important, only /Base/Day1 directory is scanned;
+'''select count(*) from events where Day=1;''' returns 10000 and, what is very important, only '''base/day1''' directory is scanned;
 
-select count(*) from events where Day=100 returns 0 , and no data is scanned at all.
+'''select count(*) from events where Day=100;''' returns 0 (untill we have such partition) and no data is scanned at all.
 
 
 To summarize:
