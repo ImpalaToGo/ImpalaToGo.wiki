@@ -9,9 +9,9 @@
 
 Copy than paste this url there:
 
-<pre>https://s3.amazonaws.com/impala-to-go/Impala2go-cluster.template
+<pre>https://s3.amazonaws.com/impala-to-go/Impala2go-cluster.template</pre>
 or (if you want try testing version)
-https://s3.amazonaws.com/impala-to-go/Impala2go-cluster-cdh-5.5.template
+<pre>https://s3.amazonaws.com/impala-to-go/Impala2go-cluster-cdh-5.5.template
 </pre>
 
 5. Press next.
