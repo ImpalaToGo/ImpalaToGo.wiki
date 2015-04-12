@@ -47,6 +47,8 @@ In theis example there are 10000 records in each directory (in one file per dir)
 
 '''select count(*) from events where Day=100;''' returns 0 (untill we have such partition) and no data is scanned at all.
 
+Same dataset contains more partitions, including by 2 fields. To create schema according this data use SQL statements from this file:
+https://s3.amazonaws.com/partitioned-data/partitions.sql
 
 To summarize:
 * Sub directories are not scanned by default. Partitions to be defined to access them
