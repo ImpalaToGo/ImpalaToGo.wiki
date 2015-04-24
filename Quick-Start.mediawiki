@@ -9,8 +9,6 @@
 
 Copy than paste this url there:
 
-<pre>https://s3.amazonaws.com/impala-to-go/Impala2go-cluster.template</pre>
-or (if you want try testing version)
 <pre>https://s3.amazonaws.com/impala-to-go/Impala2go-cluster-cdh-5.5.template
 </pre>
 
@@ -19,7 +17,8 @@ On the next page:
 
 '''ClusterCapacity''' : Enter 1 or more. For the beginning - start with 2-3 
 
-'''ClusterID''': Name the cluster, let say “ImpalaToGoCluster” 
+'''ClusterID''': Name the cluster, let say “ImpalaToGoCluster”
+'''ClusterDFSCacheType''': Select caching layer. Default is embedded. You can choose between 'Tachyon', 'Embedded' and 'Pass-through'.
 
 '''I2gInstanceType''': Select instance type. To start with '''m3.large''' is fine 
 
