@@ -2,6 +2,7 @@ To run ImpalaToGo over nested data (like JSON)
 ----
 
 ImpalaToGo started support of nested data with JSON format support. The only difference is CREATE TABLE statement where JSON fields path is mapped to table column's as described below.
+(Example data residing in [s3n://impalatogopoc](s3n://impalatogopoc))
 
 0. ####New "CREATE TABLE" statement:
     ```sql
