@@ -2,7 +2,7 @@ To run ImpalaToGo over nested data (like JSON)
 ----
 
 ImpalaToGo started support of nested data with JSON format support. The only difference is CREATE TABLE statement where JSON fields path is mapped to table column's as described below.
-(Example data residing in [s3n://impalatogopoc](s3n://impalatogopoc))
+(Example data residing in [s3n://impalatogopoc](s3n://partitioned-data/jsonGen/))
 
 0. ####New "CREATE TABLE" statement:
     ```sql
@@ -10,7 +10,7 @@ ImpalaToGo started support of nested data with JSON format support. The only dif
     (
     i_id            char(50) nested_path 'identity.id',
     i_name          char(50) nested_path 'identity.name'
-    ) ROW FORMAT JSON lines terminated BY '\n' location '/jsonGen/';
+    ) ROW FORMAT JSON lines terminated BY '\n' location '/data/';
     ```
     > Note the **JSON** format for rows.
 
