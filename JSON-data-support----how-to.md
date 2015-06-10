@@ -10,7 +10,7 @@ ImpalaToGo started support of nested data with JSON format support. The only dif
     (
     i_id            char(50) nested_path 'identity.id',
     i_name          char(50) nested_path 'identity.name'
-    ) ROW FORMAT JSON lines terminated BY '\n' location '/data/';
+    ) ROW FORMAT JSON lines terminated BY '\n' location 's3n://partitioned-data/jsonGen/data/';
     ```
     > Note the **JSON** format for rows.
 
@@ -70,7 +70,7 @@ ImpalaToGo started support of nested data with JSON format support. The only dif
     (
     i_language   char(10) nested_path 'details.skills.lang',
     i_level      int      nested_path 'details.skills.level'
-    ) ROW FORMAT JSON lines terminated BY '\n' location '/data_for_collection_map/';
+    ) ROW FORMAT JSON lines terminated BY '\n' location 's3n://partitioned-data/jsonGen/data/';
     ```
     Here, we'll have 2 rows according to table definition:
     ```sh
