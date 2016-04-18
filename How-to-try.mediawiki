@@ -23,8 +23,8 @@ Please follow the instruction in [https://github.com/ImpalaToGo/ImpalaToGo/wiki/
 1. We need aws cli to be configured on you machine, with version no less then 1.7 . If it is not installed - please install and configure it. Our image is available on region us-east-1, so please make it default region. Just in case - configuration process looks like this:
 <pre>
 [ec2-user@ip-10-169-176-175 ~]$ aws configure
-AWS Access Key ID [None]: BKEIAJFKG7ULFQL3VGZA
-AWS Secret Access Key [None]: M7NraLSpvGBCJ9118mAnczDlosPkuYxbXF2ckEx6Q
+AWS Access Key ID [None]: YOUR_ACCESS_KEY
+AWS Secret Access Key [None]: YOUR_SECRET_KEY
 Default region name [None]: us-east-1
 Default output format [None]: text
 </pre>
@@ -43,8 +43,8 @@ The configuration process looks like this:
 Starting Impala2go configuration.
 Creating required folders. This may ask your sudo password.[sudo] password for username: 
 - Done
-Please enter aws access key (Configured: ): BKEIAJFKG7ULFQL3VGBA
-Please enter aws secret key (Configured: *****): M7NraLSpvGBCJ9118mAnczDlosPkuYxbXF2ckEx6Q
+Please enter aws access key (Configured: ): YOUR_ACCESS_KEY
+Please enter aws secret key (Configured: *****): YOUR_SECRET_KEY
 Please enter default s3 bucket (Configured: ): impalatogo   //comment: <name of you bucket, without s3 prefix>
 Please enter you key file name (Configured: /home/username/.ssh/old-key.pem): ~/.ssh/ImpalaToGo.pem //Comment: Full path to your key if it's not residing scripts directory.
 Configuration skript finished successfuly.
